@@ -1,10 +1,16 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
-import { Devotional } from "../types";
+import { Devotional } from "../types.ts";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const getApiKey = () => {
+  return (process.env && process.env.API_KEY) || "";
+};
 
 export const getDailyDevotional = async (mood: string = "peaceful"): Promise<Devotional> => {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error("API_KEY is not configured.");
+  
+  const ai = new GoogleGenAI({ apiKey });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
     contents: `Generate a spiritual teaching specifically based on the "Words of Jesus" (Red Letters) from the books of Matthew, Mark, Luke, John, or Revelation, catering to someone feeling ${mood}. 
@@ -36,6 +42,10 @@ export const getDailyDevotional = async (mood: string = "peaceful"): Promise<Dev
 };
 
 export const searchScripture = async (query: string) => {
+  const apiKey = getApiKey();
+  if (!apiKey) return { text: "API Key missing.", sources: [] };
+  
+  const ai = new GoogleGenAI({ apiKey });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
     contents: `Find biblical passages and provide context/exegesis for: "${query}". Format the answer in Markdown.`,
@@ -51,6 +61,10 @@ export const searchScripture = async (query: string) => {
 };
 
 export const searchGospelMessages = async (query: string) => {
+  const apiKey = getApiKey();
+  if (!apiKey) return { text: "API Key missing.", sources: [] };
+  
+  const ai = new GoogleGenAI({ apiKey });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
     contents: `Search the website https://www.disciplesofjesuschrist.in specifically for "Gospel Short Messages and Sermons" related to "${query}". 
@@ -73,6 +87,10 @@ export const searchGospelMessages = async (query: string) => {
 };
 
 export const getMinistryContent = async () => {
+  const apiKey = getApiKey();
+  if (!apiKey) return { text: "API Key missing.", sources: [] };
+  
+  const ai = new GoogleGenAI({ apiKey });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
     contents: `Search for the website https://www.disciplesofjesuschrist.in. 
@@ -92,6 +110,10 @@ export const getMinistryContent = async () => {
 };
 
 export const getHomeBranding = async () => {
+  const apiKey = getApiKey();
+  if (!apiKey) return { heroText: "Proclaiming the Gospel.", focusAreas: ["Mission", "Prayer"] };
+  
+  const ai = new GoogleGenAI({ apiKey });
   const response = await ai.models.generateContent({
     model: 'gemini-3-flash-preview',
     contents: `Look at https://www.disciplesofjesuschrist.in and provide a 2-sentence mission statement that can be used as a "Hero" text for the home page of their app, plus 3 short bullet points of their primary focus areas (e.g. Outreach, Prayer, Discipleship). Return as JSON.`,
@@ -115,6 +137,8 @@ export const getHomeBranding = async () => {
 };
 
 export const startSpiritualChat = (systemInstruction: string) => {
+  const apiKey = getApiKey();
+  const ai = new GoogleGenAI({ apiKey });
   return ai.chats.create({
     model: 'gemini-3-pro-preview',
     config: {
