@@ -1,0 +1,8 @@
+{
+  "name": "Disciples of Jesus",
+  "description": "The ultimate spiritual growth companion. Daily words of Jesus (Red Letters) from the Gospels and Revelation, AI-powered mentorship, and community partnership. Build a foundation for true discipleship.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

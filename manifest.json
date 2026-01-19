@@ -1,0 +1,55 @@
+
+{
+  "name": "Disciples of Jesus: Spiritual Growth",
+  "short_name": "Disciples",
+  "description": "Daily words of Jesus, spiritual mentorship, and discipleship commitment. Join a global community following the teachings of Christ.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#d97706",
+  "categories": ["lifestyle", "education", "spirituality"],
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2906/2906162.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2906/2906162.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1080&h=1920",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Daily Words of Jesus"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1490730141103-6ac27d9215b7?auto=format&fit=crop&q=80&w=1920&h=1080",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Spiritual Mentorship Dashboard"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bible Search",
+      "url": "/?tab=scripture",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/2906/2906162.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Disciple Connect",
+      "url": "/?tab=mentor",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/2906/2906162.png", "sizes": "192x192" }]
+    }
+  ]
+}
